@@ -1,0 +1,67 @@
+ <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            // Allowed extensions
+            const allowed = [
+                '.jpg','.jpeg','.png','.webp','.gif','.pdf','.docx','.heic','.heif'
+            ];
+        
+            // Convert to accept string for HTML input
+            const acceptStr = allowed.join(',');
+        
+            // Apply to all file inputs on page load
+            $('input[type="file"]').attr('accept', acceptStr);
+        
+            // Optional: prevent pasting/dragging of disallowed files
+            $(document).on('change', 'input[type="file"]', function(){
+                const files = this.files;
+                if(!files) return;
+                for(let i=0;i<files.length;i++){
+                    const f = files[i];
+                    const ext = '.' + f.name.split('.').pop().toLowerCase();
+                    if(allowed.indexOf(ext) === -1){
+                        alert('Only image/PDF/DOCX files are allowed!');
+                        $(this).val(''); // reset input
+                        return;
+                    }
+                }
+            });
+        });
+    </script>
+<div class="res-d-none">
+    <div class="sticky-footer">
+        <!-- Left Section: Phone Number -->
+        <a href="tel:+1-5146555426" class="phone-link">
+            <img width="20" height="20" src="https://img.icons8.com/glyph-neue/64/6e5029/ringer-volume.png"
+                alt="ringer-volume" />+1 514-655-5426
+        </a>
+        <!-- Right Section: Request a Demo Button -->
+        <a href="contact.html" class="demo-btn">Contact Us </a>
+    </div>
+</div>
+<header class="header header-theme-1">
+    <div class="container">
+        <strong class="logo">
+            <a href="index.php">
+                <img class="normal-logo" style="width: auto;" src="images/logo-theme-2.png" alt="Job Circle">
+                <img class="sticky-logo" style="width: auto;" src="images/logo65-theme-2.png" alt="Job Circle">
+            </a>
+        </strong>
+        <!-- main menu -->
+        <div class="main-nav">
+            <a href="#" class="nav-opener d-flex d-lg-none"><span></span></a>
+            <div class="nav-drop">
+                <a href="#" class="nav-close d-flex d-lg-none"><span></span></a>
+                <!-- navigation -->
+                <ul class="navigation">
+                    <li><a href="index.php" role="button">Home</a></li>
+                    <li><a href="about-us.html" role="button">About</a></li>
+                    <li><a href="si-business.html" role="button">Industries & Business Sectors</a></li>
+                     <li><a href="for-employerr.html" role="button">For Employers</a></li>
+                    <li><a href="for-employee.html" role="button">For Employees</a></li>
+                    <li><a href="contact.html" role="button">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>
